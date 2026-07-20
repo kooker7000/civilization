@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civilization Simulation</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Top Bar -->
+        <div id="top-bar">
+            <div id="world-info">
+                <span id="year-display">Year 1</span>
+                <span class="separator">|</span>
+                <span id="pop-display">Pop: 0</span>
+                <span class="separator">|</span>
+                <span id="civ-count-display">Civs: 0</span>
+                <span class="separator">|</span>
+                <span id="settlement-count-display">Settlements: 0</span>
+            </div>
+            <div id="controls">
+                <button id="btn-pause" title="Pause/Resume">&#9646;&#9646;</button>
+                <button id="btn-slower" title="Slower">&laquo;</button>
+                <button id="btn-speed" title="Speed">1x</button>
+                <button id="btn-faster" title="Faster">&raquo;</button>
+                <span class="separator">|</span>
+                <button id="btn-new-world" title="New World">New World</button>
+                <button id="btn-save" title="Save">Save</button>
+                <button id="btn-load" title="Load">Load</button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div id="main-content">
+            <!-- Left Sidebar -->
+            <div id="left-sidebar">
+                <div class="panel" id="civ-list-panel">
+                    <h3>Civilizations</h3>
+                    <div id="civ-list"></div>
+                </div>
+                <div class="panel" id="selected-civ-panel" style="display:none;">
+                    <h3 id="selected-civ-name">Civilization</h3>
+                    <div id="selected-civ-info"></div>
+                </div>
+            </div>
+
+            <!-- Map Area -->
+            <div id="map-container">
+                <canvas id="map-canvas"></canvas>
+                <div id="map-overlay">
+                    <div id="tooltip" style="display:none;"></div>
+                </div>
+                <!-- Map Layer Controls -->
+                <div id="map-layers">
+                    <label><input type="checkbox" id="layer-terrain" checked> Terrain</label>
+                    <label><input type="checkbox" id="layer-borders" checked> Borders</label>
+                    <label><input type="checkbox" id="layer-settlements" checked> Settlements</label>
+                    <label><input type="checkbox" id="layer-trade"> Trade Routes</label>
+                    <label><input type="checkbox" id="layer-armies"> Armies</label>
+                    <label><input type="checkbox" id="layer-resources"> Resources</label>
+                </div>
+                <!-- Mini Map -->
+                <canvas id="minimap-canvas"></canvas>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div id="right-sidebar">
+                <div class="panel" id="info-panel">
+                    <h3>Tile Info</h3>
+                    <div id="tile-info">Click a tile to inspect</div>
+                </div>
+                <div class="panel" id="graphs-panel">
+                    <h3>Statistics</h3>
+                    <div id="graph-tabs">
+                        <button class="graph-tab active" data-graph="population">Pop</button>
+                        <button class="graph-tab" data-graph="gdp">GDP</button>
+                        <button class="graph-tab" data-graph="tech">Tech</button>
+                        <button class="graph-tab" data-graph="military">Mil</button>
+                    </div>
+                    <canvas id="graph-canvas"></canvas>
+                </div>
+                <div class="panel" id="events-panel">
+                    <h3>Recent Events</h3>
+                    <div id="events-log"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div id="bottom-bar">
+            <div id="legend">
+                <span class="legend-item"><span class="color-box" style="background:#4a90d9;"></span> Ocean</span>
+                <span class="legend-item"><span class="color-box" style="background:#7ec850;"></span> Plains</span>
+                <span class="legend-item"><span class="color-box" style="background:#2d7a2d;"></span> Forest</span>
+                <span class="legend-item"><span class="color-box" style="background:#8b7355;"></span> Hills</span>
+                <span class="legend-item"><span class="color-box" style="background:#6b6b6b;"></span> Mountains</span>
+                <span class="legend-item"><span class="color-box" style="background:#e8d282;"></span> Desert</span>
+                <span class="legend-item"><span class="color-box" style="background:#5a7a5a;"></span> Swamp</span>
+                <span class="legend-item"><span class="color-box" style="background:#c8d8e8;"></span> Tundra</span>
+                <span class="legend-item"><span class="color-box" style="background:#1a6b1a;"></span> Jungle</span>
+            </div>
+            <div id="fps-display">FPS: 0</div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/terrain.js"></script>
+    <script src="js/resources.js"></script>
+    <script src="js/world.js"></script>
+    <script src="js/citizen.js"></script>
+    <script src="js/settlement.js"></script>
+    <script src="js/government.js"></script>
+    <script src="js/economy.js"></script>
+    <script src="js/technology.js"></script>
+    <script src="js/diplomacy.js"></script>
+    <script src="js/warfare.js"></script>
+    <script src="js/civilization.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
